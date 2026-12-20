@@ -74,15 +74,10 @@ function lang($key)
 {
     global $pia_lang_selected, $strings;
 
-    // Get the data from JSON files
-    $languageData = getLanguageDataFromJson();
-
-    // Get the data from SQL query
-    $sqlLanguageData = $strings;
-
-    // Merge JSON data with SQL data
-    $mergedLanguageData = mergeLanguageData($languageData, $sqlLanguageData);
-
+    static $mergedLanguageData = null;
+    if ($mergedLanguageData === null) {
+        $mergedLanguageData = mergeLanguageData(getLanguageDataFromJson(), $strings);
+    }
     // Check if the key exists in the selected language
     if (isset($mergedLanguageData[$pia_lang_selected][$key]) && $mergedLanguageData[$pia_lang_selected][$key] != '') {
         $result = $mergedLanguageData[$pia_lang_selected][$key];
